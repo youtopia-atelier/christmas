@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Your quote from Ana</title><link rel="icon" href="sun.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#BCD3C4;--paper:#FDFAF6;--ink:#3D2E1E;--soft:#7A5F45;--burg:#7E2D3A;--gold:#F8A900;--line:#E8DCC8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}html{overflow-x:clip}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#lights{display:block;width:100%;height:110px}
+.wire{fill:none;stroke:#4C6B58;stroke-width:2}
+.bulb{fill:#E4EBE2;stroke:#8FA898;stroke-width:1;transition:fill .25s,filter .25s}
+.bulb.on{fill:var(--c);stroke:none;filter:drop-shadow(0 0 7px var(--c))}
+.done .bulb.on{animation:tw 2.4s infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.5}}
+main{position:relative;width:min(640px,calc(100% - 28px));margin:26px auto 60px}
+#cap{position:absolute;left:-6px;top:-20px;width:calc(100% + 12px);height:34px;z-index:2;transform:scaleY(0);transform-origin:bottom;transition:transform 7s ease-out}
+.snow1 #cap{transform:scaleY(.45)}.done #cap{transform:scaleY(1)}
+.sheet{position:relative;background:var(--paper);padding:34px 36px 30px;box-shadow:0 14px 40px #3d5a4833}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+header img{width:210px;margin-left:-4px}
+.no{text-align:right;font-size:14px;color:var(--soft)}.no b{display:block;color:var(--ink);font-weight:600}
+h1{font:500 44px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--burg);margin:14px 0 18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px;margin-bottom:22px}
+dt{color:var(--soft)}dd{font-weight:500}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:14px;color:var(--soft);text-align:left;border-bottom:2px solid var(--burg);padding:6px 0}
+td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th:nth-child(2),td:nth-child(2){text-align:center;width:84px}th:last-child,td:last-child{text-align:right;width:62px}
+.chg{animation:chg 1.8s}@keyframes chg{0%,60%{background:#F5E2B0}}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 22px;margin:16px 0 0 auto;width:min(290px,100%);font-variant-numeric:tabular-nums}
+.tot span:nth-child(even){text-align:right}.tot .g{font:600 27px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--burg)}
+.terms{font-size:15px;color:var(--soft);margin-top:22px}
+#reply{min-height:26px;margin-top:20px;font:italic 500 21px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--burg)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+button,.btn{font:600 16px "DM Sans",sans-serif;padding:13px 22px;border-radius:8px;border:2px solid var(--burg);background:var(--burg);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.b{background:none;color:var(--burg)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#stamp{position:absolute;right:26px;top:128px;font:600 46px/1 "Cormorant Garamond",Georgia,serif;color:var(--burg);border:5px double var(--burg);padding:9px 20px 12px;border-radius:8px;transform:rotate(-13deg) scale(2.6);opacity:0;pointer-events:none;background:#fdfaf6d9;z-index:3}
+.done #stamp{opacity:.93;transform:rotate(-13deg);transition:transform .32s cubic-bezier(.5,0,.9,.6),opacity .12s}
+#note{outline:none;display:none;grid-template-columns:74px 1fr;gap:18px;margin:6px 0 28px;padding:20px 0 24px;border:solid var(--line);border-width:1px 0}
+.done #note{display:grid;animation:up .7s .5s both}.done .act.q,.done #reply{display:none}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+#note img{width:74px;height:74px;border-radius:50%;object-fit:cover}
+#note p{margin-bottom:12px}#note h2{font:500 30px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--burg);margin-bottom:8px}
+@media(max-width:520px){.sheet{padding:26px 20px}header img{width:150px}h1{font-size:37px}#stamp{right:10px;top:120px;font-size:30px}th:nth-child(2),td:nth-child(2){width:66px}#lights{height:80px}#note{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="lights" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas>
+<main><svg id="cap" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 34V24C18 8 44 16 68 11s38-9 66-3 46 8 74 1 52-9 80-2 40 9 70 3 46-10 76-4 38 9 66 3 44-7 68 0 42 0 56 6 14 8 16 12v7z"/></svg>
+<div class="sheet"><header><img src="logo.png" alt="Youtopia Atelier"><div class="no"><b id="num"></b><span id="rev"></span></div></header>
+<h1 id="h"></h1><dl id="meta"></dl><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+<div class="tot" id="tot"></div><p class="terms" id="terms"></p>
+<p id="reply" aria-live="polite"></p>
+<div class="act q"><button id="ok"></button><button id="re" class="b"></button></div>
+<div id="stamp" aria-hidden="true"></div>
+<section id="note" tabindex="-1"><img src="ana.jpg" alt="Ana"><div><h2 id="nh"></h2><p id="n1"></p><p id="n2"></p><a class="btn" id="mail"></a></div></section>
+</div></main>
+<script>
+let D={};try{D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
+const es=D.l==='es',$=i=>document.getElementById(i),name=String(D.n||(es?'ti':'you')).slice(0,40),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.lang=es?'es':'en';
+const T=es?{title:'Tu presupuesto de Ana',h:'Presupuesto navideño',rev:'Versión ',meta:[['Preparado para',name],['Preparado por','Ana Martinez'],['Válido','todo 2027, ya eres de la casa']],
+th:['Concepto','Cant.','AED'],rows:[['Feliz Navidad, con todo mi cariño','1'],['Días sin abrir Instagram (yo me encargo)','10'],['Nieve, alquilada, porque en Dubái hay poca','1 ton'],['Renos, uno con luz incorporada','9']],
+disc:'Descuento',total:'Total',terms:'Forma de pago: un café juntas en enero.',ok:'Aprobar',re:'Pedir un cambio',stamp:'APROBADO',
+R:['Más nieve, claro que sí. Quedan cuatro toneladas.','¿Lo mismo, pero más barato? Subí el descuento al 110%.','¿Que la fiesta es mañana? Dupliqué los renos.','¿Volver a la versión 1? La tenía guardada.'],end:'Se acabaron los cambios, es Navidad',
+nh:'¡Aprobado, '+name+'!',n1:'No te va a llegar ninguna factura por esto. Gracias por confiar en mí para contar lo que haces.',n2:'Descansa mucho, que en enero empezamos con todo. ¡Un abrazo enorme!',mail:'Mandarle un abrazo a Ana',sub:'Presupuesto aprobado'}
+:{title:'Your quote from Ana',h:'Quotation for a very good Christmas',rev:'Version ',meta:[['Prepared for',name],['Prepared by','Ana Martinez'],['Valid until','whenever you are ready']],
+th:['Item','Qty','AED'],rows:[['Merry Christmas, or a very good week off if you don\u2019t celebrate','1'],['Days without opening your inbox','10'],['Snow, sub-hired, as Dubai stock is low','1 ton'],['Reindeer, one with a built-in light','9']],
+disc:'Discount',total:'Total',terms:'Payment terms: one coffee, any time in 2027.',ok:'Approve this quote',re:'Ask for a revision',stamp:'APPROVED',
+R:['More snow, of course. You now have four tons.','The same but cheaper? I took the discount up to 110%.','The event is now tomorrow? I doubled the reindeer crew.','Back to version 1? I kept it, I had a feeling.'],end:'No more revisions, it\u2019s Christmas',
+nh:'Approved. Thank you, '+name+'!',n1:'No invoice will follow. Thank you for the time you gave me this year, I know how full your days are.',n2:'I am here whenever you are ready. Until then, eat too much and keep the laptop closed.',mail:'Say hello back to Ana',sub:'Quote approved'};
+if(D.r&&!es){T.meta[2][1]='I return the favour';T.n1='No invoice will follow. Thank you for your time and your support this year, it helped me more than you know.';T.n2='If I can ever help you with something, you know where I am. Until then, eat too much and keep the laptop closed.'}
+document.title=T.title;$('num').textContent='XMAS-2026';$('h').textContent=T.h;$('terms').textContent=T.terms;$('ok').textContent=T.ok;$('re').textContent=T.re;$('stamp').textContent=T.stamp;$('nh').textContent=T.nh;$('n1').textContent=T.n1;$('n2').textContent=T.n2;$('mail').textContent=T.mail;$('mail').href='mailto:ana@youtopiaatelier.com?subject='+encodeURIComponent(T.sub);
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+T.meta.forEach(m=>$('meta').append(el('dt',m[0]),el('dd',m[1])));T.th.forEach(x=>$('th').append(el('th',x)));
+const base=T.rows.map(r=>[...r]);if(D.x)base.push([String(D.x).slice(0,120),String(D.q||'1').slice(0,8)]);
+const S=()=>({rows:base.map(r=>[...r]),disc:'100%'});let st=S(),v=1,k=0;
+function draw(ch=[]){$('rev').textContent=T.rev+v;$('tb').replaceChildren(...st.rows.map((r,i)=>{const tr=document.createElement('tr');tr.append(el('td',r[0]),el('td',r[1]),el('td','0.00'));if(ch.includes(i))tr.className='chg';return tr}));
+const t=$('tot');t.replaceChildren(el('span',T.disc),el('span',st.disc),el('span',T.total),el('span','AED 0.00'));t.children[2].className=t.children[3].className='g';if(ch.includes('d'))t.children[1].className='chg'}
+draw();
+// lights
+const L=$('lights'),NS='http://www.w3.org/2000/svg',C=['#F8A900','#C4475A','#FFF1C9','#4A9A88','#E88D7D'];let bulbs=[];
+function rig(){const W=innerWidth,H=L.clientHeight,n=Math.max(2,Math.round(W/330)),s=W/n;L.setAttribute('viewBox',`0 0 ${W} ${H}`);L.replaceChildren();bulbs=[];let d='';
+for(let i=0;i<n;i++)d+=`M${i*s} 6Q${(i+.5)*s} ${H*1.15} ${(i+1)*s} 6`;const w=document.createElementNS(NS,'path');w.setAttribute('d',d);w.setAttribute('class','wire');L.append(w);
+for(let i=0;i<n;i++)for(let j=0;j<7;j++){const t=(j+.5)/7,x=(i+t)*s,y=6*(1-t)**2+2*t*(1-t)*H*1.15+6*t*t+9,c=document.createElementNS(NS,'ellipse');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('rx',6);c.setAttribute('ry',8);c.setAttribute('class','bulb'+(done?' on':''));c.style.setProperty('--c',C[bulbs.length%5]);c.style.setProperty('--d',(bulbs.length*.37%2.4)+'s');L.append(c);bulbs.push(c)}}
+let done=false;rig();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;rig()}});
+// snow
+const cv=document.querySelector('canvas'),cx=cv.getContext('2d');let fl=[],want=0,run=false;
+function snow(n){want=n;if(!run&&!RM){run=true;requestAnimationFrame(tick)}}
+function tick(){const W=cv.width=innerWidth,H=cv.height=innerHeight;if(fl.length<want)fl.push({x:Math.random()*W,y:-8,r:1.5+Math.random()*3.2,s:.5+Math.random()*1.3,p:Math.random()*6});
+cx.fillStyle='#fff';cx.shadowColor='#5d7d6b66';cx.shadowBlur=3;for(const f of fl){f.y+=f.s;f.p+=.015;f.x+=Math.sin(f.p)*.5;if(f.y>H+8){f.y=-8;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(tick)}
+function chime(){try{const a=new(window.AudioContext||webkitAudioContext)();[659,784,988,1319].forEach((f,i)=>[1,2.76].forEach((m,j)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+.3+i*.13;o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(j?.015:.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.4)}))}catch(e){}}
+$('re').onclick=()=>{v++;$('reply').textContent=T.R[k];
+if(k===0){st.rows[2][1]='4 ton'+(es?'':'s');draw([2]);snow(35);document.body.classList.add('snow1')}
+if(k===1){st.disc='110%';draw(['d'])}
+if(k===2){st.rows[3][1]='18';draw([3])}
+if(k===3){st=S();draw([2,3,'d']);$('re').disabled=true;$('re').textContent=T.end}k++};
+$('ok').onclick=()=>{done=true;document.body.classList.add('done');snow(130);chime();bulbs.forEach((b,i)=>setTimeout(()=>b.classList.add('on'),RM?0:250+i*45));$('meta').before($('note'));scrollTo({top:0,behavior:RM?'auto':'smooth'});$('note').focus({preventScroll:true})};
+</script></body></html>
