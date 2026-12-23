@@ -32,7 +32,10 @@ th:nth-child(2),td:nth-child(2){text-align:center;width:84px}th:last-child,td:la
 .tot{display:grid;grid-template-columns:1fr auto;gap:4px 22px;margin:16px 0 0 auto;width:min(290px,100%);font-variant-numeric:tabular-nums}
 .tot span:nth-child(even){text-align:right}.tot .g{font:600 27px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--burg)}
 .terms{font-size:15px;color:var(--soft);margin-top:22px}
-#reply{min-height:26px;margin-top:20px;font:italic 500 21px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--burg)}
+#reply{flex-basis:100%;font:italic 500 21px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--burg)}
+.act.q{position:sticky;bottom:0;background:var(--paper);padding:12px 0;z-index:4}#hint{flex-basis:100%;font-size:15px;color:var(--soft)}
+.last #ok{animation:pu 1.1s infinite}@keyframes pu{50%{transform:scale(1.06);box-shadow:0 0 0 9px #f8a90055}}
+#ways{margin:14px 0 0!important;font-size:15px}#ways a,#ways button{all:unset;color:var(--burg);text-decoration:underline;cursor:pointer;font-weight:600}#ways a:focus-visible,#ways button:focus-visible{outline:3px solid var(--gold)}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 button,.btn{font:600 16px "DM Sans",sans-serif;padding:13px 22px;border-radius:8px;border:2px solid var(--burg);background:var(--burg);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
 button.b{background:none;color:var(--burg)}button:disabled{opacity:.55;cursor:default}
@@ -46,16 +49,15 @@ button.b{background:none;color:var(--burg)}button:disabled{opacity:.55;cursor:de
 .two #note{grid-template-columns:120px 1fr}.two #note img{width:120px;height:120px}#note p{margin-bottom:12px}#note h2{font:500 30px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--burg);margin-bottom:8px}
 @media(max-width:520px){.sheet{padding:26px 20px}header img{width:150px}h1{font-size:37px}#stamp{right:10px;top:120px;font-size:30px}th:nth-child(2),td:nth-child(2){width:66px}#lights{height:80px}#note,.two #note{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+#reply:empty{display:none}</style></head><body>
 <svg id="lights" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas>
 <main><svg id="cap" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 34V24C18 8 44 16 68 11s38-9 66-3 46 8 74 1 52-9 80-2 40 9 70 3 46-10 76-4 38 9 66 3 44-7 68 0 42 0 56 6 14 8 16 12v7z"/></svg>
 <div class="sheet"><header><img src="logo.png" alt="Youtopia Atelier"><div class="no"><b id="num"></b><span id="rev"></span></div></header>
 <h1 id="h"></h1><dl id="meta"></dl><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
 <div class="tot" id="tot"></div><p class="terms" id="terms"></p>
-<p id="reply" aria-live="polite"></p>
-<div class="act q"><button id="ok"></button><button id="re" class="b"></button></div>
+<div class="act q"><p id="reply" aria-live="polite"></p><p id="hint"></p><button id="ok"></button><button id="re" class="b"></button></div>
 <div id="stamp" aria-hidden="true"></div>
-<section id="note" tabindex="-1"><img src="ana.jpg" alt="Ana"><div><h2 id="nh"></h2><p id="n1"></p><p id="n2"></p><a class="btn" id="mail"></a></div></section>
+<section id="note" tabindex="-1"><img src="ana.jpg" alt="Ana"><div><h2 id="nh"></h2><p id="n1"></p><p id="n2"></p><a class="btn" id="mail"></a><p id="ways" hidden></p></div></section>
 </div></main>
 <script>
 let D={};try{D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
@@ -63,12 +65,12 @@ const es=D.l==='es',$=i=>document.getElementById(i),name=String(D.n||(es?'ti':'y
 document.documentElement.lang=es?'es':'en';
 const T=es?{title:'Tu presupuesto de Ana',h:'Presupuesto navideño',rev:'Versión ',meta:[['Preparado para',name],['Preparado por','Ana Martinez'],['Válido','todo 2027, ya eres de la casa']],
 th:['Concepto','Cant.','AED'],rows:[['Feliz Navidad y próspero Año Nuevo','2'],['Días sin abrir Instagram (yo me encargo)','10'],['Nieve, alquilada, porque en Dubái hay poca','1 ton'],['Renos, uno con luz incorporada','9']],
-disc:'Descuento',total:'Total',terms:'Forma de pago: un café juntas en enero.',ok:'Aprobar',re:'Pedir un cambio',stamp:'APROBADO',
+disc:'Descuento',total:'Total',terms:'Forma de pago: un café juntas en enero.',ok:'Aprobar',hint:'Haz clic en Aprobar para ver tu sorpresa.',last:'Ese era el último cambio. Ahora solo falta aprobarlo, que es la mejor parte.',go:'Aprobar ya',ways:'¿No se abrió nada? Escríbeme desde ',or:' o ',copy:'copia mi correo',copied:'correo copiado',re:'Pedir un cambio',stamp:'APROBADO',
 R:['Más nieve, claro que sí. Quedan cuatro toneladas.','¿Lo mismo, pero más barato? Subí el descuento al 110%.','¿Que la fiesta es mañana? Dupliqué los renos.','¿Volver a la versión 1? La tenía guardada.'],end:'Se acabaron los cambios, es Navidad',
 nh:'¡Aprobado, '+name+'!',n1:'No te va a llegar ninguna factura por esto. Gracias por confiar en mí para contar lo que haces.',n2:'Descansa mucho, que en enero empezamos con todo. ¡Un abrazo enorme!',mail:'Mandarle un abrazo a Ana',sub:'Presupuesto aprobado'}
 :{title:'Your quote from Ana',h:'Quotation for a very good Christmas',rev:'Version ',meta:[['Prepared for',name],['Prepared by','Ana Martinez'],['Valid until','whenever you are ready']],
 th:['Item','Qty','AED'],rows:[['Feliz Navidad, Merry Christmas and a Happy New Year','2'],['Days without opening your inbox','10'],['Snow, sub-hired, as Dubai stock is low','1 ton'],['Reindeer, one with a built-in light','9']],
-disc:'Discount',total:'Total',terms:'Payment terms: one coffee, any time in 2027.',ok:'Approve this quote',re:'Ask for a revision',stamp:'APPROVED',
+disc:'Discount',total:'Total',terms:'Payment terms: one coffee, any time in 2027.',ok:'Approve this quote',hint:'Click approve to get your surprise.',last:'That was the last revision. Now you only have to approve it, and that is the best part.',go:'Go on, approve it',ways:'Nothing opened? Write from ',or:' or ',copy:'copy the address',copied:'address copied',re:'Ask for a revision',stamp:'APPROVED',
 R:['More snow, of course. You now have four tons.','The same but cheaper? I took the discount up to 110%.','The event is now tomorrow? I doubled the reindeer crew.','Back to version 1? I kept it, I had a feeling.'],end:'No more revisions, it\u2019s Christmas',
 nh:'Approved. Thank you, '+name+'!',n1:'No invoice will follow. Thank you for the time you gave me this year, I know how full your days are.',n2:'I am here whenever you are ready. Until then, eat too much and keep the laptop closed.',mail:'Say hello back to Ana',sub:'Quote approved'};
 if(D.r&&!es){T.meta[2][1]='I return the favour';T.n1='No invoice will follow. Thank you for your time and your support this year, it helped me more than you know.';T.n2='If I can ever help you with something, you know where I am. Until then, eat too much and keep the laptop closed.'}
@@ -76,7 +78,14 @@ const K=/^[a-z]+$/.test(D.k||'')&&!es;
 if(K){const we=s=>s.replace('you gave me','you gave us').replace('helped me','helped us').replace(', I know',', we know').replace('I am here','We are here').replace('If I can','If we can').replace('where I am','where we are');
 T.title='Your quote from Ana and Kevin';T.meta[1][1]='Ana and Kevin';T.meta[2][1]=T.meta[2][1].replace('I return','we return');T.n1=we(T.n1);T.n2=we(T.n2);T.R=['More snow, of course. You now have four tons.','The same but cheaper? We took the discount up to 110%.','The event is now tomorrow? We doubled the reindeer crew.','Back to version 1? We kept it, we had a feeling.'];T.mail='Say hello back';
 const g=document.querySelector('#note img');g.src='ana-kevin.jpg';g.alt='Ana and Kevin';document.body.classList.add('two')}
-document.title=T.title;$('num').textContent='XMAS-2026';$('h').textContent=T.h;$('terms').textContent=T.terms;$('ok').textContent=T.ok;$('re').textContent=T.re;$('stamp').textContent=T.stamp;$('nh').textContent=T.nh;$('n1').textContent=T.n1;$('n2').textContent=T.n2;$('mail').textContent=T.mail;$('mail').href='mailto:ana@youtopiaatelier.com?subject='+encodeURIComponent(T.sub)+(K?'&cc='+D.k+'@youtopiaatelier.com':'');
+document.title=T.title;$('num').textContent='XMAS-2026';$('h').textContent=T.h;$('terms').textContent=T.terms;$('ok').textContent=T.ok;$('re').textContent=T.re;$('stamp').textContent=T.stamp;$('nh').textContent=T.nh;$('n1').textContent=T.n1;$('n2').textContent=T.n2;$('mail').textContent=T.mail;$('hint').textContent=T.hint;
+const TO='ana@youtopiaatelier.com',CC=K?D.k+'@youtopiaatelier.com':'',su=encodeURIComponent(T.sub);
+$('mail').href='mailto:'+TO+'?subject='+su+(CC&&'&cc='+CC);
+{const lk=(x,h)=>{const a=document.createElement('a');a.textContent=x;a.href=h;a.target='_blank';a.rel='noopener';return a},c=document.createElement('button');c.textContent=T.copy;
+c.onclick=async()=>{const all=TO+(CC&&', '+CC);try{await navigator.clipboard.writeText(all);c.textContent=T.copied}catch(e){c.textContent=all}};
+$('ways').append(T.ways,lk('Gmail','https://mail.google.com/mail/?view=cm&fs=1&to='+TO+(CC&&'&cc='+CC)+'&su='+su),', ',lk('Outlook','https://outlook.office.com/mail/deeplink/compose?to='+TO+(CC&&'&cc='+CC)+'&subject='+su),T.or,c,'.');
+$('mail').addEventListener('click',()=>{$('ways').hidden=false})}
+
 const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
 T.meta.forEach(m=>$('meta').append(el('dt',m[0]),el('dd',m[1])));T.th.forEach(x=>$('th').append(el('th',x)));
 const base=T.rows.map(r=>[...r]);if(D.x)base.push([String(D.x).slice(0,120),String(D.q||'1').slice(0,8)]);
@@ -100,6 +109,6 @@ $('re').onclick=()=>{v++;$('reply').textContent=T.R[k];
 if(k===0){st.rows[2][1]='4 ton'+(es?'':'s');draw([2]);snow(35);document.body.classList.add('snow1')}
 if(k===1){st.disc='110%';draw(['d'])}
 if(k===2){st.rows[3][1]='18';draw([3])}
-if(k===3){st=S();draw([2,3,'d']);$('re').disabled=true;$('re').textContent=T.end}k++};
+if(k===3){st=S();draw([2,3,'d']);$('re').disabled=true;$('re').textContent=T.end;$('hint').textContent=T.last;$('ok').textContent=T.go;document.body.classList.add('last')}k++};
 $('ok').onclick=()=>{done=true;document.body.classList.add('done');snow(130);chime();bulbs.forEach((b,i)=>setTimeout(()=>b.classList.add('on'),RM?0:250+i*45));$('meta').before($('note'));scrollTo({top:0,behavior:RM?'auto':'smooth'});$('note').focus({preventScroll:true})};
 </script></body></html>
